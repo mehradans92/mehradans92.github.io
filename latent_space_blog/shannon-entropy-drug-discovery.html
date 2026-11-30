@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Which Drug Candidate Should We Assay Next? | Latent Space</title>
+
+  <!-- Bootstrap Core CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css"
+    integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
+
+  <!-- Custom Fonts -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Merriweather:400,300,700,900' rel='stylesheet' type='text/css'>
+
+  <!-- Font Awesome -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/solid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/brands.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/fontawesome.min.js"></script>
+
+  <!-- MathJax -->
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* ---- Theme variables ---- */
+    :root {
+      --bg: linear-gradient(160deg, #0a1628 0%, #0f2035 40%, #091a2a 100%);
+      --text: #d0dce8;
+      --heading: #fff;
+      --link: #5cb8ff;
+      --link-hover: #8ed0ff;
+      --nav-bg: rgba(10, 22, 40, 0.85);
+      --nav-border: rgba(255,255,255,0.06);
+      --nav-brand: #fff;
+      --nav-link: rgba(255,255,255,0.6);
+      --meta: rgba(255,255,255,0.35);
+      --body-text: rgba(255,255,255,0.78);
+      --muted: rgba(255,255,255,0.55);
+      --faint: rgba(255,255,255,0.4);
+      --border: rgba(255,255,255,0.08);
+      --callout-bg: rgba(92, 184, 255, 0.06);
+      --callout-border: rgba(92, 184, 255, 0.4);
+      --callout-text: rgba(255,255,255,0.7);
+      --callout-em: rgba(255,255,255,0.85);
+      --toggle-bg: rgba(255,255,255,0.1);
+      --toggle-color: #fff;
+    }
+    body.light {
+      --bg: linear-gradient(160deg, #f0f4f8 0%, #e8eef5 40%, #f5f7fa 100%);
+      --text: #3a4a5c;
+      --heading: #1a2a3a;
+      --link: #2a7de1;
+      --link-hover: #1a5fb4;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --nav-border: rgba(0,0,0,0.06);
+      --nav-brand: #1a2a3a;
+      --nav-link: rgba(0,0,0,0.55);
+      --meta: rgba(0,0,0,0.4);
+      --body-text: rgba(0,0,0,0.72);
+      --muted: rgba(0,0,0,0.5);
+      --faint: rgba(0,0,0,0.4);
+      --border: rgba(0,0,0,0.08);
+      --callout-bg: rgba(42, 125, 225, 0.06);
+      --callout-border: rgba(42, 125, 225, 0.35);
+      --callout-text: rgba(0,0,0,0.6);
+      --callout-em: rgba(0,0,0,0.8);
+      --toggle-bg: rgba(0,0,0,0.08);
+      --toggle-color: #1a2a3a;
+    }
+
+    body {
+      font-family: Merriweather, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.4s, color 0.4s;
+    }
+    a { color: var(--link); transition: color 0.3s; }
+    a:hover { color: var(--link-hover); text-decoration: none; }
+
+    /* Nav */
+    .blog-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--nav-border);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .blog-nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .blog-nav-brand {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--nav-brand);
+      text-decoration: none;
+    }
+    .blog-nav-brand:hover { color: var(--link); }
+    .blog-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .blog-nav-link {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.85rem;
+      color: var(--nav-link);
+      text-decoration: none;
+    }
+    .blog-nav-link:hover { color: var(--heading); }
+
+    /* Theme toggle */
+    .theme-toggle {
+      background: var(--toggle-bg);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--toggle-color);
+      font-size: 1.1rem;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .theme-toggle:hover { transform: scale(1.1); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: inline; }
+    body.light .theme-toggle .icon-sun { display: inline; }
+    body.light .theme-toggle .icon-moon { display: none; }
+
+    /* Article */
+    .post-header {
+      text-align: center;
+      padding: 5rem 1rem 2rem;
+    }
+    .post-header h1 {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+    .post-meta {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.85rem;
+      color: var(--meta);
+      margin-top: 0.75rem;
+    }
+
+    .post-body {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--body-text);
+    }
+    .post-body p { margin-bottom: 1.6rem; }
+
+    /* References */
+    .references {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+    .references h2 {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 1.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .references ol {
+      padding-left: 1.4rem;
+      margin: 0;
+    }
+    .references li {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .references li a { color: var(--link); }
+
+    /* Sub-headings */
+    .post-body h2 {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 2.5rem 0 1rem;
+    }
+
+    /* Figures */
+    .post-figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .post-figure img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .post-figure figcaption {
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--faint);
+      margin-top: 0.75rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* Entropy screen table */
+    .entropy-screen {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      text-align: left;
+    }
+    body.light .entropy-screen { background: rgba(255,255,255,0.72); }
+    .entropy-table-wrap { overflow-x: auto; }
+    .entropy-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .entropy-table th,
+    .entropy-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--body-text);
+    }
+    .entropy-table th {
+      color: var(--heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .entropy-table tbody tr:last-child td { border-bottom: 0; }
+    .binding-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .mini-bars {
+      display: inline-flex;
+      align-items: end;
+      gap: 3px;
+      width: 26px;
+      height: 24px;
+    }
+    .mini-bars i {
+      display: block;
+      width: 5px;
+      background: #5cb8ff;
+    }
+    .mini-bars i:nth-child(1) { height: 8px; }
+    .mini-bars i:nth-child(2) { height: 15px; }
+    .mini-bars i:nth-child(3) { height: 23px; }
+    .binding-label.muted .mini-bars i { background: rgba(160,160,160,0.45); }
+    .screen-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+    }
+    .screen-result.hit { color: #34d399; }
+    .screen-result.no-hit { color: #f87171; }
+    .entropy-questions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+    }
+    .entropy-question {
+      padding: 1.25rem 1.5rem 1.4rem;
+      text-align: left;
+    }
+    .entropy-question + .entropy-question { border-left: 1px solid var(--border); }
+    .entropy-column-equation {
+      margin: 0 0 0.9rem;
+      color: var(--body-text);
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .entropy-question h3 {
+      margin: 0 0 0.35rem;
+      color: var(--heading);
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1rem;
+    }
+    .entropy-question p {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .bit-bar {
+      display: flex;
+      max-width: 330px;
+      height: 38px;
+      margin: 0.4rem 0 0.75rem;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(160,160,160,0.24);
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.72rem;
+      color: #1b2733;
+    }
+    .bit-bar span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50%;
+      padding: 0.3rem;
+      text-align: center;
+    }
+    .bit-bar .information {
+      background: #2a7de1;
+      color: #fff;
+      font-weight: 700;
+    }
+    .bit-bar.single { background: transparent; }
+    .entropy-equation {
+      color: var(--body-text);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 700px) {
+      .entropy-questions { grid-template-columns: 1fr; }
+      .entropy-question + .entropy-question {
+        border-top: 1px solid var(--border);
+        border-left: 0;
+      }
+    }
+
+    /* Equations */
+    .post-body .MathJax { font-size: 1.02em; }
+    .post-body mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+
+    /* Callout box */
+    .post-callout {
+      background: var(--callout-bg);
+      border-left: 3px solid var(--callout-border);
+      border-radius: 0 10px 10px 0;
+      padding: 1.2rem 1.5rem;
+      margin: 2rem 0;
+      font-size: 0.95rem;
+      color: var(--callout-text);
+      transition: background 0.4s, border-color 0.4s, color 0.4s;
+    }
+    .post-callout em { color: var(--callout-em); }
+
+    /* Back link */
+    .back-link {
+      display: inline-block;
+      margin-top: 2.5rem;
+      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.75rem 2rem;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 300px;
+      color: var(--heading);
+      background: rgba(255,255,255,0.1);
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .back-link:hover {
+      background: var(--heading);
+      color: var(--bg);
+      text-decoration: none;
+    }
+    body.light .back-link {
+      border-color: rgba(0,0,0,0.15);
+      background: rgba(0,0,0,0.04);
+    }
+    body.light .back-link:hover {
+      background: var(--heading);
+      color: #fff;
+    }
+
+    @media (max-width: 576px) {
+      .post-header h1 { font-size: 1.8rem; }
+      .post-body { font-size: 0.97rem; padding: 1.5rem 1rem 3rem; }
+      .post-body h2 { font-size: 1.25rem; }
+      .references { padding: 0 1rem 3rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="blog-nav">
+    <div class="container">
+      <a class="blog-nav-brand" href="../blog.html"><i class="fas fa-project-diagram" aria-hidden="true"></i>&nbsp; Latent Space</a>
+      <div class="blog-nav-right">
+        <a class="blog-nav-link" href="../index.html" aria-label="Home" title="Home"><i class="fas fa-home" aria-hidden="true"></i></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+          <span class="icon-moon">&#9790;</span>
+          <span class="icon-sun">&#9788;</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="post-header">
+    <h1>Which Drug Candidate Should We Assay Next?</h1>
+    <div class="post-meta">November 2026</div>
+  </div>
+
+  <article class="post-body">
+    <div class="post-callout">
+      <em>What I like about this idea is that Shannon entropy turns a vague experimental question into something measurable. Instead of asking which compound is most uncertain, we ask which assay would remove the most uncertainty about the final set of compounds we care about.</em>
+    </div>
+
+    <p>
+      I came across an interesting ICML paper on Bayesian Algorithm Execution that treats expensive black-box problems through the output of an algorithm, including a top-k example based on candidate material formulations <a href="#ref2">[2]</a>. The framework only needs a probabilistic surrogate for the unknown property and an algorithm that maps each sampled property landscape to the output we care about. That generality made me read the top-k example as a drug-discovery problem, with drug candidates replacing material formulations and the output becoming a top-k or selective compound set.
+    </p>
+
+    <p>
+      In that translation, imagine a library of 10,000 compounds and enough assay budget for only a few dozen. The goal is not to learn every binding affinity perfectly. It may be much smaller, such as finding the five best binders or the compounds that clear an affinity and selectivity threshold. A full ranking requires assaying everything, but the decision only depends on a small part of that unknown landscape. The next question is how to value one assay by how much it clarifies that final decision.
+    </p>
+
+    <figure class="post-figure">
+      <img src="media/shanon-drug/library-assay-budget.png" alt="Large compound library with a limited assay budget and a top-five discovery goal">
+      <figcaption>Fig 1. A drug-discovery library can be much larger than the assay budget. The target is often a small output set rather than a complete map of every compound.</figcaption>
+    </figure>
+
+    <h2>Mutual information works both ways</h2>
+    <p>
+      Shannon's information theory gives us that value. To choose an informative assay, we need to connect uncertainty in a measurement with uncertainty in the final decision. Mutual information does exactly that, and its symmetry is the useful part for BAX. The simplest place to see this is a binary screen. We can begin with entropy, which measures uncertainty in a probability distribution <a href="#ref1">[1]</a>. If \(O\) is the unknown output we care about, such as the identity of the top five molecules, its entropy under the current data \(D\) is
+    </p>
+    \[
+      H(O \mid D) = -\sum_o p(o \mid D)\log_2 p(o \mid D).
+    \]
+    <p>
+      Entropy is measured in <a href="https://en.wikipedia.org/wiki/Bit" target="_blank">bits</a> when the logarithm uses base two. If four binding classes are equally likely, then \(H(O)=2\) bits. A binary screen at 10 micromolar reports hit or no hit. Suppose strong and moderate binders are hits while weak and inactive compounds are not. The screen cannot identify the exact class, but it cuts four possibilities down to two. That single assay gives one bit of information.
+    </p>
+
+    <figure class="post-figure">
+      <div class="entropy-screen">
+        <div class="entropy-table-wrap">
+          <table class="entropy-table">
+            <thead>
+              <tr>
+                <th scope="col">Binding class \(O\)</th>
+                <th scope="col">Affinity</th>
+                <th scope="col">\(P(O)\)</th>
+                <th scope="col">10 &micro;M screen \(y\)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="binding-label"><span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>Strong</span></td>
+                <td>nM</td>
+                <td>\(1/4\)</td>
+                <td><span class="screen-result hit"><i class="fas fa-check" aria-hidden="true"></i>Hit</span></td>
+              </tr>
+              <tr>
+                <td><span class="binding-label"><span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>Moderate</span></td>
+                <td>&micro;M</td>
+                <td>\(1/4\)</td>
+                <td><span class="screen-result hit"><i class="fas fa-check" aria-hidden="true"></i>Hit</span></td>
+              </tr>
+              <tr>
+                <td><span class="binding-label muted"><span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>Weak</span></td>
+                <td>mM</td>
+                <td>\(1/4\)</td>
+                <td><span class="screen-result no-hit"><i class="fas fa-times" aria-hidden="true"></i>No hit</span></td>
+              </tr>
+              <tr>
+                <td><span class="binding-label muted"><span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>None</span></td>
+                <td>Not applicable</td>
+                <td>\(1/4\)</td>
+                <td><span class="screen-result no-hit"><i class="fas fa-times" aria-hidden="true"></i>No hit</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="entropy-questions">
+          <section class="entropy-question">
+            <div class="entropy-column-equation">
+              \[
+                I(O;y)
+                =
+                \underbrace{H(O)}_{\text{class uncertainty before}}
+                -
+                \underbrace{H(O\mid y)}_{\text{class uncertainty after}}
+              \]
+            </div>
+            <h3>What does the screen tell us about the binding class?</h3>
+            <p><strong>First yes-no question</strong><br>Is the compound a hit at 10 &micro;M?</p>
+            <p><strong>Remaining yes-no question</strong><br>If it is a hit, is the class strong? If it is not a hit, is the class weak?</p>
+            <div class="bit-bar" aria-hidden="true">
+              <span class="information">\(I(O;y)=1\)</span>
+              <span>\(H(O\mid y)=1\)</span>
+            </div>
+            <div class="entropy-equation">\(I(O;y)=H(O)-H(O\mid y)=2-1=1\text{ bit}\)</div>
+          </section>
+          <section class="entropy-question">
+            <div class="entropy-column-equation">
+              \[
+                I(y;O)
+                =
+                \underbrace{H(y)}_{\text{screen uncertainty before}}
+                -
+                \underbrace{H(y\mid O)}_{\text{screen uncertainty after}}
+              \]
+            </div>
+            <h3>What does the binding class tell us about the screen?</h3>
+            <p>The class fixes whether the screen is a hit, so there is no screen uncertainty left after the class is known.</p>
+            <div class="bit-bar single" aria-hidden="true">
+              <span class="information">\(I(y;O)=1\)</span>
+            </div>
+            <div class="entropy-equation">\(I(y;O)=H(y)-H(y\mid O)=1-0=1\text{ bit}\)</div>
+          </section>
+        </div>
+      </div>
+      <figcaption>Fig 2. A binary screen removes one of two bits of uncertainty about four equally likely binding classes.</figcaption>
+    </figure>
+
+    <p>
+      Both columns give the same answer. We can ask how much the screen tells us about the binding class, or how much knowing the class tells us about the screen. Either direction gives one bit. That symmetry becomes important later because the entropy of a combinatorial output set is difficult to compute, while the entropy of one scalar assay readout is much easier.
+    </p>
+    <p>
+      The symmetry survives assay noise, but the one-bit value does not. The toy calculation assumes that the screen result is completely determined once the binding class is known, so \(H(y\mid O)=0\). A real assay has false positives, false negatives, and measurement variation. If a binary result is flipped with probability \(\epsilon\), then the remaining uncertainty is the binary entropy
+    </p>
+    \[
+      h_2(\epsilon)
+      =
+      -\epsilon\log_2\epsilon
+      -(1-\epsilon)\log_2(1-\epsilon),
+    \]
+    <p>
+      and the information from a balanced screen becomes
+    </p>
+    \[
+      I(O;y)=1-h_2(\epsilon)\text{ bits}.
+    \]
+    <p>
+      With no noise, \(\epsilon=0\) and the assay gives the full one bit. At a 10 percent error rate it gives about 0.53 bits. At \(\epsilon=0.5\), the result is random and gives no information. This loss is aleatoric uncertainty. It comes from the assay process itself and cannot be removed simply by fitting a better surrogate.
+    </p>
+    <p>
+      The same correction carries into continuous assays as observation noise in the likelihood. The predictive distribution for \(y_x\) contains both uncertainty about the latent function and irreducible assay variance. BAX integrates over that noisy predictive distribution, so a noisy assay produces a smaller expected reduction in output entropy <a href="#ref2">[2]</a>. Replicates can help when their errors are independent, and a heteroscedastic model can represent compounds whose assay variance differs, but the acquisition function should not treat aleatoric noise as learnable model uncertainty. With the information measure defined for a realistic assay, we can now turn it into an experimental policy.
+    </p>
+
+    <h2>Ask about the decision, not the whole function</h2>
+    <p>
+      Bayesian Algorithm Execution turns that information measure into a rule for choosing the next experiment. It starts with an expensive black-box function \(f\), a probabilistic surrogate for that function, and an algorithm \(\mathcal{A}\) whose output we want to know <a href="#ref2">[2]</a>. In drug discovery, \(x\) can be a molecule, \(f(x)\) can be an assay readout, and \(\mathcal{A}\) can rank the library and return the top \(k\) molecules.
+    </p>
+    <p>
+      The next experiment is chosen by the mutual information between an unseen assay \(y_x\) and the algorithm output \(O_{\mathcal{A}}\)
+    </p>
+    \[
+      x_t = \arg\max_x I\!\left(O_{\mathcal{A}}; y_x \mid D_t\right).
+    \]
+    \[
+      I\!\left(O_{\mathcal{A}}; y_x \mid D_t\right)
+      =
+      H\!\left(O_{\mathcal{A}} \mid D_t\right)
+      -
+      \mathbb{E}_{y_x}\!\left[
+      H\!\left(O_{\mathcal{A}} \mid D_t \cup \{(x,y_x)\}\right)
+      \right].
+    \]
+    <p>
+      This is expected information gain. A useful assay is one that is expected to change our belief about the final output. That is different from uncertainty sampling. A compound can have a very uncertain predicted affinity and still be irrelevant if it almost never appears in the top set. The objective is conceptually clean, but evaluating entropy over many possible output sets is the next obstacle.
+    </p>
+
+    <figure class="post-figure">
+      <img src="media/shanon-drug/posterior-samples.png" alt="Running a ranking algorithm on posterior samples and querying where outputs disagree">
+      <figcaption>Fig 3. Sample plausible assay landscapes, run the ranking algorithm on each one, and query where disagreement matters to the output.</figcaption>
+    </figure>
+
+    <h2>Making the information gain computable</h2>
+    <p>
+      This is where the symmetry from the binary-screen example does real computational work. The output may be a set of molecules, and the entropy of that set usually has no closed form. The symmetric form moves the calculation back to the scalar assay value
+    </p>
+    \[
+      I(O_{\mathcal{A}};y_x \mid D)
+      =
+      H(y_x \mid D)
+      -
+      \mathbb{E}_{O_{\mathcal{A}}}\!\left[H(y_x \mid O_{\mathcal{A}},D)\right].
+    \]
+    <p>
+      Now the entropy is over one scalar assay value rather than a combinatorial set. InfoBAX estimates this with Monte Carlo samples. Draw several functions from the surrogate posterior, run \(\mathcal{A}\) on each function, keep the output locations and values, then ask how much conditioning on those outputs would reduce predictive variance at every candidate.
+    </p>
+    <p>
+      With a Gaussian predictive distribution, the constants in Gaussian entropy cancel and the practical score has a simple form
+    </p>
+    \[
+      \alpha(x)
+      \approx
+      \frac{1}{2}\log \sigma_t^2(x)
+      -
+      \frac{1}{2\ell}\sum_{j=1}^{\ell}\log \sigma_{t,j}^2(x).
+    \]
+    <p>
+      Here \(\sigma_t^2(x)\) is current predictive variance and \(\sigma_{t,j}^2(x)\) is the variance after conditioning on the output values from posterior sample \(j\). If likely outputs never affect a candidate, its variance barely changes and its score stays low. I find that interpretation useful. InfoBAX is measuring relevant uncertainty rather than uncertainty by itself.
+    </p>
+
+    <h2>One road-map example</h2>
+    <p>
+      The distinction between total uncertainty and decision-relevant uncertainty is easiest to see in the paper's shortest-path example. Edge costs are unknown and expensive to query. <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" target="_blank">Dijkstra's algorithm</a> would need the full graph, but the shortest route depends on only a fraction of its edges. Uncertainty sampling spreads queries across uncertain roads. InfoBAX concentrates them around the candidate routes because those measurements decide the output.
+    </p>
+
+    <figure class="post-figure">
+      <img src="media/shanon-drug/california-roads.png" alt="Uncertainty sampling and InfoBAX on California roads after ten queries">
+      <figcaption>Fig 4. After ten queries, uncertainty sampling still supports many routes. InfoBAX spends its measurements along the route and leaves only one unresolved fork.</figcaption>
+    </figure>
+
+    <h2>Back to drug discovery</h2>
+    <p>
+      The road problem and compound screening now have the same structure. Molecules replace roads, an assay replaces edge-cost measurement, and the ranking or selection procedure replaces Dijkstra's algorithm. If the goal is top \(k\), there is little value in resolving compounds that remain far from the top under every plausible model. The assay budget should go toward compounds that can change membership in the selected set.
+    </p>
+    <p>
+      The output algorithm can encode more than affinity. It could return compounds above an activity threshold, a Pareto set balancing potency and selectivity, or a diverse batch that satisfies medicinal chemistry constraints. That is the part I find most attractive. The scientific goal lives inside \(\mathcal{A}\), while Shannon information decides what to measure next.
+    </p>
+    <p>
+      The original paper did not run a prospective drug-discovery campaign. Its top-\(k\) experiment used a synthetic test function, so the drug connection here is an application proposal rather than a reported experimental result. A realistic deployment would also need calibrated uncertainty and a multi-output surrogate if selectivity is part of the target.
+    </p>
+
+    <p>
+      The connection to Shannon is simple in the end. The best next compound is not necessarily the one we understand least. It is the one whose assay result is expected to tell us the most about the drug-discovery decision we are trying to make.
+    </p>
+
+  </article>
+
+  <div class="references">
+    <h2>References</h2>
+    <ol>
+      <li id="ref1"><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" target="_blank">Shannon, C.E. "A Mathematical Theory of Communication." <em>The Bell System Technical Journal</em>, 27(3), 379&ndash;423, 1948.</a></li>
+      <li id="ref2"><a href="https://proceedings.mlr.press/v139/neiswanger21a.html" target="_blank">Neiswanger, W., Wang, K.A. and Ermon, S. "Bayesian Algorithm Execution: Estimating Computable Properties of Black-box Functions Using Mutual Information." <em>Proceedings of the 38th International Conference on Machine Learning</em>, 8005&ndash;8015, 2021.</a></li>
+    </ol>
+
+    <a class="back-link" href="../blog.html">Back to Latent Space</a>
+  </div>
+
+  <script>
+    (function() {
+      var toggle = document.getElementById('themeToggle');
+      var saved = localStorage.getItem('blog-theme');
+      if (saved === 'light') document.body.classList.add('light');
+      toggle.addEventListener('click', function() {
+        document.body.classList.toggle('light');
+        localStorage.setItem('blog-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>
