@@ -11,8 +11,7 @@
     integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
 
   <!-- Custom Fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800' rel='stylesheet' type='text/css'>
-  <link href='https://fonts.googleapis.com/css?family=Merriweather:400,300,700,900' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900' rel='stylesheet' type='text/css'>
 
   <!-- Font Awesome -->
   <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/solid.min.js"></script>
@@ -31,6 +30,8 @@
 
     /* ---- Theme variables ---- */
     :root {
+      --font-body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+      --font-title: Futura, 'Futura PT', 'Century Gothic', Avenir, sans-serif;
       --bg: linear-gradient(160deg, #0a1628 0%, #0f2035 40%, #091a2a 100%);
       --text: #d0dce8;
       --heading: #fff;
@@ -76,7 +77,7 @@
     }
 
     body {
-      font-family: Merriweather, 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -99,7 +100,7 @@
     }
     .blog-nav .container { display: flex; align-items: center; justify-content: space-between; }
     .blog-nav-brand {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-weight: 700;
       font-size: 1.1rem;
       color: var(--nav-brand);
@@ -112,7 +113,7 @@
       gap: 1rem;
     }
     .blog-nav-link {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.85rem;
       color: var(--nav-link);
       text-decoration: none;
@@ -146,20 +147,20 @@
       padding: 5rem 1rem 1rem;
     }
     .post-header h1 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 2.4rem;
+      font-family: var(--font-title);
+      font-size: 2.85rem;
       font-weight: 800;
       color: var(--heading);
       letter-spacing: -0.02em;
     }
     .post-authors {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.95rem;
       color: var(--muted);
       margin-top: 0.75rem;
     }
     .post-meta {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.85rem;
       color: var(--meta);
       margin-top: 0.5rem;
@@ -169,23 +170,23 @@
       max-width: 920px;
       margin: 0 auto;
       padding: 2rem 1.5rem 4rem;
-      font-size: 1.02rem;
-      line-height: 1.9;
+      font-size: 1.2rem;
+      line-height: 1.85;
       color: var(--body-text);
     }
     .post-body p { margin-bottom: 1.5rem; }
 
     /* Sub-headings */
     .post-body h2 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1.5rem;
+      font-family: var(--font-title);
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--heading);
       margin: 2.5rem 0 1rem;
     }
     .post-body h3 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1.2rem;
+      font-family: var(--font-title);
+      font-size: 1.35rem;
       font-weight: 600;
       color: var(--heading);
       margin: 2rem 0 0.75rem;
@@ -202,8 +203,8 @@
       border: 1px solid var(--border);
     }
     .post-figure figcaption {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 0.82rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
       color: var(--faint);
       margin-top: 0.75rem;
       line-height: 1.6;
@@ -247,7 +248,7 @@
     }
     .model-chart-panel h3 {
       margin: 0 0 0.5rem;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-title);
       font-size: 1rem;
       font-weight: 700;
       color: var(--heading);
@@ -266,7 +267,7 @@
       justify-content: center;
       gap: 1.25rem;
       margin-top: 0.85rem;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -355,7 +356,7 @@
       justify-content: center;
       gap: 0.65rem 1.15rem;
       margin-top: 0.85rem;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -397,7 +398,7 @@
     }
     .selectivity-panel h3 {
       margin: 0 0 0.75rem;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-title);
       font-size: 1rem;
       color: var(--heading);
       text-align: center;
@@ -412,7 +413,7 @@
     .heatmap-header,
     .heatmap-row-label,
     .heatmap-cell {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
     }
     .heatmap-header {
       align-self: end;
@@ -465,7 +466,7 @@
       display: none;
       width: min(620px, 90%);
       margin: 1rem auto 0;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       color: var(--muted);
     }
     .selectivity-heatmaps.is-ready + .heatmap-scale { display: block; }
@@ -534,12 +535,12 @@
       border-radius: 12px;
       padding: 1.5rem 2rem;
       margin: 0 0 2rem;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       color: var(--body-text);
       line-height: 1.8;
     }
     .post-abstract strong {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       color: var(--heading);
     }
 
@@ -550,7 +551,7 @@
       padding: 0 1.5rem 5rem;
     }
     .references h2 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-title);
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--heading);
@@ -563,7 +564,7 @@
       margin: 0;
     }
     .references li {
-      font-size: 0.82rem;
+      font-size: 1rem;
       line-height: 1.7;
       color: var(--muted);
       margin-bottom: 0.5rem;
@@ -574,7 +575,7 @@
     .back-link {
       display: inline-block;
       margin-top: 2.5rem;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.95rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -602,9 +603,9 @@
     }
 
     @media (max-width: 576px) {
-      .post-header h1 { font-size: 1.7rem; }
-      .post-body { font-size: 0.95rem; padding: 1.5rem 1rem 3rem; }
-      .post-body h2 { font-size: 1.25rem; }
+      .post-header h1 { font-size: 2rem; }
+      .post-body { font-size: 1.1rem; padding: 1.5rem 1rem 3rem; }
+      .post-body h2 { font-size: 1.45rem; }
       .references { padding: 0 1rem 3rem; }
     }
   </style>
@@ -917,7 +918,7 @@
           var values = chart.data.datasets[0].data;
           ctx.save();
           ctx.fillStyle = colors.text;
-          ctx.font = '600 10px Open Sans, Arial, sans-serif';
+          ctx.font = '600 10px Lato, Arial, sans-serif';
           ctx.textBaseline = 'middle';
           chart.getDatasetMeta(0).data.forEach(function(bar, index) {
             ctx.fillText(Number(values[index]).toFixed(3), bar.x + 6, bar.y);
@@ -1663,7 +1664,7 @@
           var meta = instance.getDatasetMeta(0);
           ctx.save();
           ctx.fillStyle = c.text;
-          ctx.font = '600 10px Open Sans, Arial, sans-serif';
+          ctx.font = '600 10px Lato, Arial, sans-serif';
           ctx.textBaseline = 'middle';
           meta.data.forEach(function(bar, index) {
             ctx.fillText(coverage[index].toFixed(0) + '%', bar.x + 6, bar.y);
