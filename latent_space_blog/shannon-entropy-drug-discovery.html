@@ -11,8 +11,7 @@
     integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
 
   <!-- Custom Fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800' rel='stylesheet' type='text/css'>
-  <link href='https://fonts.googleapis.com/css?family=Merriweather:400,300,700,900' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900' rel='stylesheet' type='text/css'>
 
   <!-- Font Awesome -->
   <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/solid.min.js"></script>
@@ -30,6 +29,8 @@
 
     /* ---- Theme variables ---- */
     :root {
+      --font-body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+      --font-title: Futura, 'Futura PT', 'Century Gothic', Avenir, sans-serif;
       --bg: linear-gradient(160deg, #0a1628 0%, #0f2035 40%, #091a2a 100%);
       --text: #d0dce8;
       --heading: #fff;
@@ -75,7 +76,7 @@
     }
 
     body {
-      font-family: Merriweather, 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -98,7 +99,7 @@
     }
     .blog-nav .container { display: flex; align-items: center; justify-content: space-between; }
     .blog-nav-brand {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-weight: 700;
       font-size: 1.1rem;
       color: var(--nav-brand);
@@ -111,7 +112,7 @@
       gap: 1rem;
     }
     .blog-nav-link {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.85rem;
       color: var(--nav-link);
       text-decoration: none;
@@ -145,14 +146,14 @@
       padding: 5rem 1rem 2rem;
     }
     .post-header h1 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 2.6rem;
+      font-family: var(--font-title);
+      font-size: 2.85rem;
       font-weight: 800;
       color: var(--heading);
       letter-spacing: -0.02em;
     }
     .post-meta {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.85rem;
       color: var(--meta);
       margin-top: 0.75rem;
@@ -162,8 +163,8 @@
       max-width: 920px;
       margin: 0 auto;
       padding: 2rem 1.5rem 4rem;
-      font-size: 1.05rem;
-      line-height: 1.9;
+      font-size: 1.2rem;
+      line-height: 1.85;
       color: var(--body-text);
     }
     .post-body p { margin-bottom: 1.6rem; }
@@ -175,7 +176,7 @@
       padding: 0 1.5rem 5rem;
     }
     .references h2 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-title);
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--heading);
@@ -188,7 +189,7 @@
       margin: 0;
     }
     .references li {
-      font-size: 0.88rem;
+      font-size: 1rem;
       line-height: 1.7;
       color: var(--muted);
       margin-bottom: 0.6rem;
@@ -197,11 +198,18 @@
 
     /* Sub-headings */
     .post-body h2 {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1.5rem;
+      font-family: var(--font-title);
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--heading);
       margin: 2.5rem 0 1rem;
+    }
+    .post-body .limitation-title {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 2rem 0 0.8rem;
     }
 
     /* Figures */
@@ -215,8 +223,8 @@
       border: 1px solid var(--border);
     }
     .post-figure figcaption {
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 0.82rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
       color: var(--faint);
       margin-top: 0.75rem;
       line-height: 1.6;
@@ -237,7 +245,8 @@
       width: 100%;
       min-width: 620px;
       border-collapse: collapse;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
+      font-size: 1rem;
     }
     .entropy-table th,
     .entropy-table td {
@@ -247,7 +256,7 @@
     }
     .entropy-table th {
       color: var(--heading);
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
     .entropy-table tbody tr:last-child td { border-bottom: 0; }
@@ -299,14 +308,14 @@
     .entropy-question h3 {
       margin: 0 0 0.35rem;
       color: var(--heading);
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1rem;
+      font-family: var(--font-title);
+      font-size: 1.12rem;
     }
     .entropy-question p {
       margin: 0 0 0.9rem;
       color: var(--muted);
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 0.82rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
       line-height: 1.55;
     }
     .bit-bar {
@@ -317,8 +326,8 @@
       border-radius: 4px;
       overflow: hidden;
       background: rgba(160,160,160,0.24);
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 0.72rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
       color: #1b2733;
     }
     .bit-bar span {
@@ -337,11 +346,295 @@
     .bit-bar.single { background: transparent; }
     .entropy-equation {
       color: var(--body-text);
-      font-size: 0.9rem;
+      font-size: 1rem;
     }
     @media (max-width: 700px) {
       .entropy-questions { grid-template-columns: 1fr; }
       .entropy-question + .entropy-question {
+        border-top: 1px solid var(--border);
+        border-left: 0;
+      }
+    }
+
+    /* Decision relevance demonstration */
+    .relevance-demo {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      text-align: left;
+    }
+    .relevance-panel {
+      min-width: 0;
+      padding: 1rem 0.85rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+    }
+    body.light .relevance-panel { background: rgba(255,255,255,0.72); }
+    .relevance-panel h3 {
+      min-height: 2.5em;
+      margin: 0;
+      color: var(--heading);
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .relevance-note {
+      min-height: 1.45rem;
+      margin: 0.2rem 0 0.35rem;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      text-align: center;
+    }
+    .relevance-note.highlight { color: #f87171; font-weight: 700; }
+    .relevance-stage {
+      position: relative;
+      height: 220px;
+      padding: 0 0 24px 28px;
+    }
+    .relevance-grid {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      bottom: 24px;
+      left: 28px;
+      border-bottom: 1px solid var(--border);
+      background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent calc(25% - 1px),
+        var(--border) 25%
+      );
+    }
+    .relevance-axis {
+      position: absolute;
+      top: 3px;
+      bottom: 24px;
+      left: 0;
+      width: 25px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+    }
+    .relevance-axis span { position: absolute; right: 3px; transform: translateY(50%); }
+    .relevance-axis span:nth-child(1) { top: -3px; transform: none; }
+    .relevance-axis span:nth-child(2) { top: 50%; }
+    .relevance-axis span:nth-child(3) { bottom: 0; transform: none; }
+    .relevance-columns {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      bottom: 24px;
+      left: 28px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      align-items: end;
+    }
+    .relevance-col {
+      position: relative;
+      height: 100%;
+      min-width: 0;
+    }
+    .relevance-col .x-label {
+      position: absolute;
+      right: -3px;
+      bottom: -21px;
+      left: -3px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.56rem;
+      text-align: center;
+    }
+    .error-line {
+      position: absolute;
+      bottom: var(--low);
+      left: 50%;
+      height: calc(var(--high) - var(--low));
+      border-left: 2px solid rgba(180,180,180,0.8);
+    }
+    .error-line::before,
+    .error-line::after {
+      content: '';
+      position: absolute;
+      left: -5px;
+      width: 9px;
+      border-top: 2px solid rgba(180,180,180,0.8);
+    }
+    .error-line::before { top: 0; }
+    .error-line::after { bottom: 0; }
+    .mean-dot {
+      position: absolute;
+      bottom: var(--mean);
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      background: var(--heading);
+    }
+    .relevance-col.highlight .error-line {
+      border-left-color: #f87171;
+    }
+    .relevance-col.highlight .error-line::before,
+    .relevance-col.highlight .error-line::after {
+      border-color: #f87171;
+    }
+    .relevance-col.highlight .mean-dot { background: #f87171; }
+    .relevance-bar {
+      position: absolute;
+      right: 8%;
+      bottom: 0;
+      left: 8%;
+      height: var(--value);
+      min-height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: #356887;
+    }
+    .relevance-col.highlight .relevance-bar { background: #f87171; }
+    .relevance-col.recommended .relevance-bar {
+      background: #5cb8ff;
+      box-shadow: 0 0 8px rgba(92,184,255,0.35);
+    }
+    .bar-label {
+      position: absolute;
+      right: -8px;
+      bottom: calc(var(--value) + 5px);
+      left: -8px;
+      color: #f87171;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .relevance-demo { grid-template-columns: 1fr; }
+      .relevance-panel h3 { min-height: auto; }
+      .relevance-stage { height: 245px; }
+    }
+
+    /* PS-BAX batching explainer */
+    .psbax-demo {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      text-align: left;
+    }
+    body.light .psbax-demo { background: rgba(255,255,255,0.72); }
+    .psbax-title {
+      margin: 0;
+      padding: 1rem 1.25rem 0.2rem;
+      color: var(--heading);
+      font-family: var(--font-title);
+      font-size: 1.2rem;
+      text-align: left;
+    }
+    .psbax-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .psbax-step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 1rem 1.2rem;
+    }
+    .psbax-step + .psbax-step { border-left: 1px solid var(--border); }
+    .psbax-step-number {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: #2a7de1;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .psbax-step strong {
+      display: block;
+      color: var(--heading);
+      font-family: var(--font-title);
+      font-size: 1rem;
+    }
+    .psbax-step span {
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+    }
+    .psbax-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(250px, 0.85fr);
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .psbax-plot {
+      min-width: 0;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--body-text);
+    }
+    .psbax-plot svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .psbax-plot .axis { stroke: var(--border); stroke-width: 1.5; }
+    .psbax-plot .true-line { fill: none; stroke: var(--body-text); stroke-width: 2; }
+    .psbax-plot .mean-line { fill: none; stroke: #5cb8ff; stroke-width: 2.5; }
+    .psbax-plot .sample-line { fill: none; stroke: #34d399; stroke-width: 2; }
+    .psbax-plot .variance-line { fill: none; stroke: #7bd88f; stroke-width: 2; }
+    .psbax-plot .data-dot { fill: var(--body-text); }
+    .psbax-plot .threshold-line { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .psbax-plot .uncertainty-band { fill: rgba(92,184,255,0.18); }
+    .psbax-plot .output-set { fill: rgba(52,211,153,0.55); }
+    .psbax-plot .selected-line { stroke: #f87171; stroke-width: 2; }
+    .psbax-plot .muted-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    .psbax-plot .plot-label {
+      fill: var(--muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+    }
+    .psbax-plot .plot-legend {
+      fill: var(--muted);
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .psbax-plot .selected-label { fill: #f87171; font-weight: 700; }
+    .psbax-comparison {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+    }
+    .psbax-comparison th,
+    .psbax-comparison td {
+      padding: 0.55rem 0.45rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--body-text);
+      vertical-align: top;
+    }
+    .psbax-comparison th {
+      color: var(--heading);
+      font-weight: 700;
+      text-align: left;
+    }
+    .psbax-comparison th:last-child,
+    .psbax-comparison td:last-child {
+      color: var(--link);
+      font-weight: 700;
+    }
+    .psbax-comparison tbody tr:last-child td { border-bottom: 0; }
+    @media (max-width: 780px) {
+      .psbax-steps,
+      .psbax-content { grid-template-columns: 1fr; }
+      .psbax-step + .psbax-step {
         border-top: 1px solid var(--border);
         border-left: 0;
       }
@@ -362,7 +655,7 @@
       border-radius: 0 10px 10px 0;
       padding: 1.2rem 1.5rem;
       margin: 2rem 0;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       color: var(--callout-text);
       transition: background 0.4s, border-color 0.4s, color 0.4s;
     }
@@ -372,7 +665,7 @@
     .back-link {
       display: inline-block;
       margin-top: 2.5rem;
-      font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.95rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -400,9 +693,9 @@
     }
 
     @media (max-width: 576px) {
-      .post-header h1 { font-size: 1.8rem; }
-      .post-body { font-size: 0.97rem; padding: 1.5rem 1rem 3rem; }
-      .post-body h2 { font-size: 1.25rem; }
+      .post-header h1 { font-size: 2rem; }
+      .post-body { font-size: 1.1rem; padding: 1.5rem 1rem 3rem; }
+      .post-body h2 { font-size: 1.45rem; }
       .references { padding: 0 1rem 3rem; }
     }
   </style>
@@ -429,7 +722,7 @@
 
   <article class="post-body">
     <div class="post-callout">
-      <em>What I like about this idea is that Shannon entropy turns a vague experimental question into something measurable. Instead of asking which compound is most uncertain, we ask which assay would remove the most uncertainty about the final set of compounds we care about.</em>
+      <em><strong>TL;DR</strong> Drug discovery rarely gives us enough budget to assay every compound. Instead of choosing the molecule with the widest uncertainty, <a href="https://proceedings.mlr.press/v139/neiswanger21a.html" target="_blank">BAX</a> uses Shannon information to ask which experiment would most reduce uncertainty about the final set we care about, such as the top binders or a potency-selectivity Pareto front. The assay policy is aimed at the decision, not at filling every gap in the model.</em>
     </div>
 
     <p>
@@ -445,7 +738,7 @@
       <figcaption>Fig 1. A drug-discovery library can be much larger than the assay budget. The target is often a small output set rather than a complete map of every compound.</figcaption>
     </figure>
 
-    <h2>Mutual information works both ways</h2>
+    <h2>One bit, two ways to count it</h2>
     <p>
       Shannon's information theory gives us that value. To choose an informative assay, we need to connect uncertainty in a measurement with uncertainty in the final decision. Mutual information does exactly that, and its symmetry is the useful part for BAX. The simplest place to see this is a binary screen. We can begin with entropy, which measures uncertainty in a probability distribution <a href="#ref1">[1]</a>. If \(O\) is the unknown output we care about, such as the identity of the top five molecules, its entropy under the current data \(D\) is
     </p>
@@ -557,13 +850,13 @@
       I(O;y)=1-h_2(\epsilon)\text{ bits}.
     \]
     <p>
-      With no noise, \(\epsilon=0\) and the assay gives the full one bit. At a 10 percent error rate it gives about 0.53 bits. At \(\epsilon=0.5\), the result is random and gives no information. This loss is aleatoric uncertainty. It comes from the assay process itself and cannot be removed simply by fitting a better surrogate.
+      With no noise, \(\epsilon=0\) and the assay gives the full one bit. At a 10 percent error rate it gives about 0.53 bits. At \(\epsilon=0.5\), the result is random and gives no information. This loss is aleatoric uncertainty, meaning noise inherent to the observations rather than uncertainty about the model <a href="#ref4">[4]</a>. It comes from the assay process itself and cannot be removed simply by fitting a better surrogate.
     </p>
     <p>
-      The same correction carries into continuous assays as observation noise in the likelihood. The predictive distribution for \(y_x\) contains both uncertainty about the latent function and irreducible assay variance. BAX integrates over that noisy predictive distribution, so a noisy assay produces a smaller expected reduction in output entropy <a href="#ref2">[2]</a>. Replicates can help when their errors are independent, and a heteroscedastic model can represent compounds whose assay variance differs, but the acquisition function should not treat aleatoric noise as learnable model uncertainty. With the information measure defined for a realistic assay, we can now turn it into an experimental policy.
+      The same correction carries into continuous assays as observation noise in the likelihood. The predictive distribution for \(y_x\) contains both uncertainty about the latent function and irreducible assay variance. This is not just a theoretical nuisance. <a href="#ref5">Another paper</a> looked at more than 7,600 ChEMBL measurements and found an average difference of 0.44 pKi, with a standard deviation of 0.54. BAX integrates over that noisy predictive distribution, so a noisy assay produces a smaller expected reduction in output entropy <a href="#ref2">[2]</a>. Replicates can help when their errors are independent, and a heteroscedastic model can represent compounds whose assay variance differs, but the acquisition function should not treat aleatoric noise as learnable model uncertainty. With the information measure defined for a realistic assay, we can now turn it into an experimental policy.
     </p>
 
-    <h2>Ask about the decision, not the whole function</h2>
+    <h2>Learning everything is a waste of assays</h2>
     <p>
       Bayesian Algorithm Execution turns that information measure into a rule for choosing the next experiment. It starts with an expensive black-box function \(f\), a probabilistic surrogate for that function, and an algorithm \(\mathcal{A}\) whose output we want to know <a href="#ref2">[2]</a>. In drug discovery, \(x\) can be a molecule, \(f(x)\) can be an assay readout, and \(\mathcal{A}\) can rank the library and return the top \(k\) molecules.
     </p>
@@ -583,15 +876,10 @@
       \right].
     \]
     <p>
-      This is expected information gain. A useful assay is one that is expected to change our belief about the final output. That is different from uncertainty sampling. A compound can have a very uncertain predicted affinity and still be irrelevant if it almost never appears in the top set. The objective is conceptually clean, but evaluating entropy over many possible output sets is the next obstacle.
+      This is expected information gain. A useful assay is one that is expected to change our belief about the final output. Ordinary uncertainty sampling instead queries where the model itself is least certain <a href="#ref6">[6]</a>. A compound can therefore have a very uncertain predicted affinity and still be irrelevant if it almost never appears in the top set. Targeting a decision rather than the whole function has precedent in entropy search, which asks which evaluation will reduce uncertainty about the optimizer <a href="#ref7">[7]</a>. BAX extends that idea by letting \(\mathcal{A}\) define the output we care about. The objective is conceptually clean, but evaluating entropy over many possible output sets is the next obstacle.
     </p>
 
-    <figure class="post-figure">
-      <img src="media/shanon-drug/posterior-samples.png" alt="Running a ranking algorithm on posterior samples and querying where outputs disagree">
-      <figcaption>Fig 3. Sample plausible assay landscapes, run the ranking algorithm on each one, and query where disagreement matters to the output.</figcaption>
-    </figure>
-
-    <h2>Making the information gain computable</h2>
+    <h2>Nice objective, but can we compute it?</h2>
     <p>
       This is where the symmetry from the binary-screen example does real computational work. The output may be a set of molecules, and the entropy of that set usually has no closed form. The symmetric form moves the calculation back to the scalar assay value
     </p>
@@ -605,6 +893,12 @@
     <p>
       Now the entropy is over one scalar assay value rather than a combinatorial set. InfoBAX estimates this with Monte Carlo samples. Draw several functions from the surrogate posterior, run \(\mathcal{A}\) on each function, keep the output locations and values, then ask how much conditioning on those outputs would reduce predictive variance at every candidate.
     </p>
+
+    <figure class="post-figure">
+      <img src="media/shanon-drug/posterior-samples.png" alt="Running a ranking algorithm on posterior samples and querying where outputs disagree">
+      <figcaption>Fig 3. Sample plausible assay landscapes, run the ranking algorithm on each one, and query where disagreement matters to the output.</figcaption>
+    </figure>
+
     <p>
       With a Gaussian predictive distribution, the constants in Gaussian entropy cancel and the practical score has a simple form
     </p>
@@ -616,32 +910,247 @@
       \frac{1}{2\ell}\sum_{j=1}^{\ell}\log \sigma_{t,j}^2(x).
     \]
     <p>
-      Here \(\sigma_t^2(x)\) is current predictive variance and \(\sigma_{t,j}^2(x)\) is the variance after conditioning on the output values from posterior sample \(j\). If likely outputs never affect a candidate, its variance barely changes and its score stays low. I find that interpretation useful. InfoBAX is measuring relevant uncertainty rather than uncertainty by itself.
+      This is the Monte Carlo form of the output-value acquisition in Eq. 9 of the original paper <a href="#ref2">[2]</a>. Here \(\sigma_t^2(x)\) is current predictive variance and \(\sigma_{t,j}^2(x)\) is the variance after conditioning on the output values from posterior sample \(j\), using the standard GP posterior covariance update <a href="#ref8">[8]</a>. If likely outputs never affect a candidate, its variance barely changes and its score stays low. I find that interpretation useful. InfoBAX is measuring relevant uncertainty rather than uncertainty by itself.
     </p>
 
-    <h2>One road-map example</h2>
+    <h2>Why uncertainty sampling sucks here</h2>
     <p>
-      The distinction between total uncertainty and decision-relevant uncertainty is easiest to see in the paper's shortest-path example. Edge costs are unknown and expensive to query. <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" target="_blank">Dijkstra's algorithm</a> would need the full graph, but the shortest route depends on only a fraction of its edges. Uncertainty sampling spreads queries across uncertain roads. InfoBAX concentrates them around the candidate routes because those measurements decide the output.
+      Eq. 9 gives us a concrete way to answer that question. For each candidate, it compares current predictive variance with the variance left after conditioning on output values from sampled worlds. If learning about a candidate helps distinguish the possible top-five sets, that conditioning changes its variance and the score is high. If the candidate is mostly unrelated to those sets, almost nothing changes and the score stays low.
+    </p>
+    <p>
+      The twelve-candidate example below shows the full chain. The first panel shows what the surrogate currently believes. M3 has the widest predictive interval, so ordinary uncertainty sampling would choose it. The second panel runs the top-five algorithm across 400 posterior samples. M3 appears in the output only 3 percent of the time. Since likely output sets rarely involve M3, conditioning on their values tells us almost nothing about it. The third panel therefore gives M3 a near-bottom Eq. 9 score despite its large uncertainty.
+    </p>
+
+    <figure class="post-figure">
+      <div class="relevance-demo">
+        <section class="relevance-panel" role="img" aria-label="Predicted affinities and uncertainty intervals for twelve molecules. M3 has the widest interval.">
+          <h3>What we believe now</h3>
+          <p class="relevance-note highlight">M3 has the widest interval</p>
+          <div class="relevance-stage">
+            <div class="relevance-grid"></div>
+            <div class="relevance-axis"><span>10</span><span>5</span><span>0</span></div>
+            <div class="relevance-columns">
+              <div class="relevance-col" style="--low:72%;--high:86%;--mean:79%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M1</span></div>
+              <div class="relevance-col" style="--low:52%;--high:72%;--mean:62%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M2</span></div>
+              <div class="relevance-col highlight" style="--low:0%;--high:72%;--mean:36%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M3</span></div>
+              <div class="relevance-col" style="--low:68%;--high:82%;--mean:75%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M4</span></div>
+              <div class="relevance-col" style="--low:60%;--high:78%;--mean:69%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M5</span></div>
+              <div class="relevance-col" style="--low:72%;--high:96%;--mean:84%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M6</span></div>
+              <div class="relevance-col" style="--low:48%;--high:96%;--mean:72%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M7</span></div>
+              <div class="relevance-col" style="--low:53%;--high:67%;--mean:60%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M8</span></div>
+              <div class="relevance-col" style="--low:70%;--high:86%;--mean:78%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M9</span></div>
+              <div class="relevance-col" style="--low:56%;--high:74%;--mean:65%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M10</span></div>
+              <div class="relevance-col" style="--low:72%;--high:90%;--mean:81%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M11</span></div>
+              <div class="relevance-col" style="--low:62%;--high:84%;--mean:73%"><span class="error-line"></span><span class="mean-dot"></span><span class="x-label">M12</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="relevance-panel" role="img" aria-label="Share of posterior samples in which each molecule appears in the top five. M3 appears in three percent.">
+          <h3>Run top five on 400 sampled worlds</h3>
+          <p class="relevance-note highlight">M3 enters the top five in only 3%</p>
+          <div class="relevance-stage">
+            <div class="relevance-grid"></div>
+            <div class="relevance-axis"><span>1.0</span><span>0.5</span><span>0</span></div>
+            <div class="relevance-columns">
+              <div class="relevance-col" style="--value:96%"><span class="relevance-bar"></span><span class="x-label">M1</span></div>
+              <div class="relevance-col" style="--value:1%"><span class="relevance-bar"></span><span class="x-label">M2</span></div>
+              <div class="relevance-col highlight" style="--value:3%"><span class="relevance-bar"></span><span class="bar-label">3%</span><span class="x-label">M3</span></div>
+              <div class="relevance-col" style="--value:48%"><span class="relevance-bar"></span><span class="x-label">M4</span></div>
+              <div class="relevance-col" style="--value:10%"><span class="relevance-bar"></span><span class="x-label">M5</span></div>
+              <div class="relevance-col" style="--value:98%"><span class="relevance-bar"></span><span class="x-label">M6</span></div>
+              <div class="relevance-col" style="--value:45%"><span class="relevance-bar"></span><span class="x-label">M7</span></div>
+              <div class="relevance-col" style="--value:1%"><span class="relevance-bar"></span><span class="x-label">M8</span></div>
+              <div class="relevance-col" style="--value:77%"><span class="relevance-bar"></span><span class="x-label">M9</span></div>
+              <div class="relevance-col" style="--value:2%"><span class="relevance-bar"></span><span class="x-label">M10</span></div>
+              <div class="relevance-col" style="--value:96%"><span class="relevance-bar"></span><span class="x-label">M11</span></div>
+              <div class="relevance-col" style="--value:34%"><span class="relevance-bar"></span><span class="x-label">M12</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="relevance-panel" role="img" aria-label="Equation 9 relevance scores. M3 scores 0.05 while M6 receives the largest score.">
+          <h3>What Eq. 9 scores</h3>
+          <p class="relevance-note">M6 is informative about the selected set</p>
+          <div class="relevance-stage">
+            <div class="relevance-grid"></div>
+            <div class="relevance-axis"><span>0.8</span><span>0.4</span><span>0</span></div>
+            <div class="relevance-columns">
+              <div class="relevance-col" style="--value:43%"><span class="relevance-bar"></span><span class="x-label">M1</span></div>
+              <div class="relevance-col" style="--value:3%"><span class="relevance-bar"></span><span class="x-label">M2</span></div>
+              <div class="relevance-col highlight" style="--value:6%"><span class="relevance-bar"></span><span class="bar-label">0.05</span><span class="x-label">M3</span></div>
+              <div class="relevance-col" style="--value:26%"><span class="relevance-bar"></span><span class="x-label">M4</span></div>
+              <div class="relevance-col" style="--value:5%"><span class="relevance-bar"></span><span class="x-label">M5</span></div>
+              <div class="relevance-col recommended" style="--value:90%"><span class="relevance-bar"></span><span class="x-label">M6</span></div>
+              <div class="relevance-col" style="--value:79%"><span class="relevance-bar"></span><span class="x-label">M7</span></div>
+              <div class="relevance-col" style="--value:2%"><span class="relevance-bar"></span><span class="x-label">M8</span></div>
+              <div class="relevance-col" style="--value:51%"><span class="relevance-bar"></span><span class="x-label">M9</span></div>
+              <div class="relevance-col" style="--value:2%"><span class="relevance-bar"></span><span class="x-label">M10</span></div>
+              <div class="relevance-col" style="--value:51%"><span class="relevance-bar"></span><span class="x-label">M11</span></div>
+              <div class="relevance-col" style="--value:28%"><span class="relevance-bar"></span><span class="x-label">M12</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <figcaption>Fig 4. M3 has the widest interval, appears in the top five in only 3 percent of sampled worlds, and receives a near-lowest Eq. 9 score. Uncertainty is high, but relevance to the decision is low <a href="#ref2">[2]</a>.</figcaption>
+    </figure>
+
+    <p>
+      The same problem appears in a road-map example from the paper. The twelve-candidate example above is its drug-discovery version. There, road costs are unknown and expensive to query. <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" target="_blank">Dijkstra's algorithm</a> would need the full graph, but identifying the shortest route depends on only a fraction of its edges. The same relevance filter applies. Uncertainty sampling spreads queries across uncertain roads, while InfoBAX concentrates them around candidate routes because those measurements can change the final answer.
     </p>
 
     <figure class="post-figure">
       <img src="media/shanon-drug/california-roads.png" alt="Uncertainty sampling and InfoBAX on California roads after ten queries">
-      <figcaption>Fig 4. After ten queries, uncertainty sampling still supports many routes. InfoBAX spends its measurements along the route and leaves only one unresolved fork.</figcaption>
+      <figcaption>Fig 5. After ten queries, uncertainty sampling still supports many routes. InfoBAX using the Eq. 9 output-value acquisition from the original paper spends its measurements along the route and leaves only one unresolved fork <a href="#ref2">[2]</a>.</figcaption>
     </figure>
 
-    <h2>Back to drug discovery</h2>
+    <h2>Limitations</h2>
+    <h3 class="limitation-title">1. Assays come in batches</h3>
     <p>
-      The road problem and compound screening now have the same structure. Molecules replace roads, an assay replaces edge-cost measurement, and the ranking or selection procedure replaces Dijkstra's algorithm. If the goal is top \(k\), there is little value in resolving compounds that remain far from the top under every plausible model. The assay budget should go toward compounds that can change membership in the selected set.
+      InfoBAX is written as a sequential loop that chooses one query per round. A greedy batch of \(q\) compounds requires repeating that selection process \(q\) times. That is awkward for drug discovery because assays are usually run in plates of 48 or 96 rather than one compound at a time.
     </p>
     <p>
-      The output algorithm can encode more than affinity. It could return compounds above an activity threshold, a Pareto set balancing potency and selectivity, or a diverse batch that satisfies medicinal chemistry constraints. That is the part I find most attractive. The scientific goal lives inside \(\mathcal{A}\), while Shannon information decides what to measure next.
+      A follow-up NeurIPS 2024 paper introduced PS-BAX, which gives a cleaner batch construction <a href="#ref3">[3]</a>. Draw \(q\) posterior function samples, run \(\mathcal{A}\) on each one, and obtain \(q\) sampled output sets. Within each set, choose the point with the largest posterior uncertainty. Each posterior sample proposes one well, so the whole batch can be assembled in parallel without scoring every candidate under every sample.
     </p>
     <p>
-      The original paper did not run a prospective drug-discovery campaign. Its top-\(k\) experiment used a synthetic test function, so the drug connection here is an application proposal rather than a reported experimental result. A realistic deployment would also need calibrated uncertainty and a multi-output surrogate if selectivity is part of the target.
+      The second step may look like ordinary uncertainty sampling, but the search space is different. Uncertainty sampling chooses the compound with the largest predictive uncertainty across the entire library. PS-BAX first draws one plausible function and runs the target algorithm on it to create a plausible output set. It then chooses the most uncertain compound only within that set. The sampled output set acts as a relevance filter. A compound can have the largest uncertainty in the library and still be skipped if it is outside the output we currently care about, as the lower panel in Fig. 6 shows.
     </p>
 
+    <figure class="post-figure">
+      <div class="psbax-demo">
+        <h3 class="psbax-title">PS-BAX uses one posterior sample per round</h3>
+        <div class="psbax-steps">
+          <div class="psbax-step">
+            <span class="psbax-step-number">1</span>
+            <div>
+              <strong>Sample an output set</strong>
+              <span>Draw \(\tilde f\sim p(f\mid D_t)\), run \(\mathcal{A}\), and keep \(X_t=\mathcal{O}_{\mathcal{A}}(\tilde f)\)</span>
+            </div>
+          </div>
+          <div class="psbax-step">
+            <span class="psbax-step-number">2</span>
+            <div>
+              <strong>Choose inside that set</strong>
+              <span>Assay the most uncertain point in \(X_t\) using \(x_t\in\arg\max_{x\in X_t}\sigma_t(x)\)</span>
+            </div>
+          </div>
+        </div>
+        <div class="psbax-content">
+          <div class="psbax-plot" role="img" aria-label="Posterior sample defines an output set. PS-BAX selects the most uncertain point inside the set and ignores a more uncertain point outside it.">
+            <svg viewBox="0 0 720 490" aria-hidden="true">
+              <line x1="38" y1="245" x2="690" y2="245" class="axis"/>
+              <line x1="38" y1="28" x2="38" y2="245" class="axis"/>
+              <path class="uncertainty-band" d="M38 188 C92 166 112 74 170 63 C230 52 255 134 310 149 C370 167 408 92 468 88 C530 82 559 156 610 143 C652 133 672 82 690 48 L690 186 C666 200 647 207 610 200 C557 192 535 147 472 152 C410 157 375 205 313 197 C250 189 220 114 170 122 C115 131 94 216 38 231 Z"/>
+              <line x1="38" y1="138" x2="690" y2="138" class="threshold-line"/>
+              <path class="true-line" d="M38 212 C88 192 105 108 166 90 C224 72 250 126 310 154 C366 181 413 121 468 109 C530 95 561 171 614 152 C651 138 676 95 690 78"/>
+              <path class="mean-line" d="M38 206 C90 182 110 99 170 87 C230 75 253 138 312 160 C370 182 410 113 470 105 C532 98 557 161 612 147 C654 136 676 111 690 103"/>
+              <path class="sample-line" d="M38 218 C90 180 113 84 169 78 C226 73 258 119 311 153 C365 189 411 113 469 98 C526 83 554 144 610 134 C647 127 674 125 690 128"/>
+              <rect x="118" y="233" width="150" height="12" class="output-set"/>
+              <rect x="396" y="233" width="113" height="12" class="output-set"/>
+              <line x1="236" y1="28" x2="236" y2="352" class="selected-line"/>
+              <circle cx="236" cy="107" r="4" fill="#f87171"/>
+              <text x="43" y="132" class="plot-label">threshold</text>
+              <text x="118" y="265" class="plot-label">sampled output set</text>
+
+              <line x1="38" y1="352" x2="690" y2="352" class="axis"/>
+              <line x1="38" y1="277" x2="38" y2="352" class="axis"/>
+              <path class="variance-line" d="M38 348 C91 346 126 342 170 339 C205 336 220 315 236 298 C254 313 273 341 314 344 C365 347 404 339 445 337 C487 335 520 344 562 345 C610 346 640 326 671 283 C681 270 687 265 690 263"/>
+              <circle cx="236" cy="298" r="4" fill="#f87171"/>
+              <path d="M612 390 C642 376 663 346 676 286" class="muted-line"/>
+              <text x="50" y="383" class="plot-label"><tspan class="selected-label">next point</tspan><tspan>  highest variance inside the set</tspan></text>
+              <text x="390" y="411" class="plot-label">skipped  highest variance overall but outside the set</text>
+
+              <line x1="48" y1="444" x2="70" y2="444" class="true-line"/>
+              <text x="75" y="448" class="plot-legend">true function</text>
+              <circle cx="158" cy="444" r="3" class="data-dot"/>
+              <text x="166" y="448" class="plot-legend">data</text>
+              <line x1="207" y1="444" x2="229" y2="444" class="mean-line"/>
+              <text x="234" y="448" class="plot-legend">posterior mean</text>
+              <line x1="330" y1="444" x2="352" y2="444" class="sample-line"/>
+              <text x="357" y="448" class="plot-legend">sample</text>
+              <line x1="407" y1="444" x2="429" y2="444" class="threshold-line"/>
+              <text x="434" y="448" class="plot-legend">threshold</text>
+              <rect x="501" y="438" width="22" height="10" class="output-set"/>
+              <text x="528" y="448" class="plot-legend">output set</text>
+
+              <line x1="48" y1="470" x2="70" y2="470" class="variance-line"/>
+              <text x="75" y="474" class="plot-legend">posterior variance</text>
+              <line x1="194" y1="459" x2="194" y2="478" class="selected-line"/>
+              <text x="203" y="474" class="plot-legend">next point</text>
+            </svg>
+          </div>
+          <table class="psbax-comparison">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">InfoBAX</th>
+                <th scope="col">PS-BAX</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Samples per round</td>
+                <td>\(\ell\)</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>Candidates scored</td>
+                <td>Every candidate</td>
+                <td>Only the output set</td>
+              </tr>
+              <tr>
+                <td>Batch of \(q\)</td>
+                <td>\(q\) greedy passes</td>
+                <td>\(q\) samples</td>
+              </tr>
+              <tr>
+                <td>Runtime per iteration</td>
+                <td>1&times;</td>
+                <td>6 to 600 times faster</td>
+              </tr>
+              <tr>
+                <td>Accuracy</td>
+                <td>Not reported</td>
+                <td>Better on 5 of 8 and similar on 3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption>Fig 6. PS-BAX scores only the sampled output set and uses \(q\) posterior samples for a batch of \(q\) experiments. The reported implementation was 6 to 600 times faster per iteration and performed better on five of eight tasks while remaining similar on three <a href="#ref3">[3]</a>.</figcaption>
+    </figure>
+
+    <h3 class="limitation-title">2. Everything rests on the surrogate being well calibrated</h3>
     <p>
-      The connection to Shannon is simple in the end. The best next compound is not necessarily the one we understand least. It is the one whose assay result is expected to tell us the most about the drug-discovery decision we are trying to make.
+      Eq. 9 only knows what the surrogate tells it. The model draws plausible affinity landscapes, decides which compounds enter each sampled top set, and estimates how much an assay would reduce uncertainty. If its intervals are too wide, too many compounds look relevant and the method explores more than it needs to. If they are too narrow, a potent compound that the model underrates may never appear in a sampled top set. It then gets a low score, is never assayed, and the model never gets a chance to discover its mistake.
+    </p>
+    <p>
+      This is easy to miss with molecular data. A random split can put close analogues in both training and test data, while scaffold-aware uncertainty tests <a href="#ref9">[9]</a> and time-based validation <a href="#ref10">[10]</a> expose harder shifts. Public affinity data also mix laboratories and assay formats with different noise levels <a href="#ref5">[5]</a>.
+    </p>
+
+    <h3 class="limitation-title">3. Can we use a model other than a GP?</h3>
+    <p>
+      Yes, but the practical version of Eq. 9 asks the surrogate to do three things. It must draw one coherent landscape across the whole library, update its uncertainty cheaply after pretending that a sampled output set was measured, and make entropy easy to calculate. A GP handles all three. With its hyperparameters fixed, each pretend update is linear algebra rather than another model fit, and Gaussian entropy reduces to the log-variance ratio in Eq. 9. Any replacement has to recover these same conveniences <a href="#ref2">[2]</a>.
+    </p>
+    <p>
+      A deep ensemble handles the first requirement by treating each member as one coherent landscape, but the other two are harder <a href="#ref11">[11]</a>. Pretending that new points have been measured usually means updating every member for every sampled set. With <em>M</em> ensemble members and ℓ sampled output sets, the number of neural-network updates scales as O(<em>M</em>ℓ) per acquisition round, rather than one GP matrix update for each sampled set. The ensemble's entropy also has no simple formula. A GP head on learned neural features <a href="#ref12">[12]</a> or a last-layer Laplace approximation <a href="#ref13">[13]</a> keeps the neural representation while restoring Gaussian updates. PS-BAX takes a different route. It skips the pretend updates and entropy calculation, so an ensemble only needs coherent samples and a useful uncertainty estimate <a href="#ref3">[3]</a>.
+    </p>
+
+    <h2>Potency is not enough</h2>
+    <p>
+      A real drug-discovery campaign rarely has one objective. We may want strong on-target binding, weak off-target binding, good solubility, low toxicity, and a novel scaffold. Collapsing all of that into one weighted score forces us to choose the trade-offs in advance. A cleaner target is the <a href="https://en.wikipedia.org/wiki/Pareto_front" target="_blank">Pareto set</a>, which contains the compounds for which no other compound is better on every objective.
+    </p>
+    <p>
+      BAX can target that set by changing what \(\mathcal{A}\) returns. A multi-output surrogate predicts a vector of properties for each molecule. We draw a joint plausible landscape across both compounds and properties, run \(\mathcal{A}\) on each draw, and keep the resulting Pareto set. Hard requirements can come first, such as removing compounds that fail a toxicity or solubility cutoff. The acquisition function then asks which assay would tell us the most about membership in the remaining Pareto set.
+    </p>
+    <p>
+      The query can also be more specific than choosing a compound. If one experiment measures one property, we can choose a compound-property pair and rank it by information gained per unit cost. A cheap solubility measurement may be more useful than another expensive affinity assay if it decides whether a compound stays on the Pareto front. If one panel returns several properties at once, the Gaussian entropy calculation becomes multivariate. The log variance in Eq. 9 is replaced by the log determinant of the predictive covariance matrix.
+    </p>
+    <p>
+      The important technical detail is that the property samples must be joint. Independent models would miss correlations such as the trade-off between potency and off-target activity. Pool-based active learning has already been tested at the scale of a 100-million-molecule virtual screen <a href="#ref14">[14]</a>, and DiscoBAX has used BAX to target diverse genomic intervention sets <a href="#ref15">[15]</a>. A prospective multiobjective compound campaign would be the next test.
+    </p>
+    <p>
+      The Shannon connection stays the same. The best next experiment is the one expected to remove the most uncertainty about the feasible Pareto set, not necessarily the compound or property we currently understand least.
     </p>
 
   </article>
@@ -651,6 +1160,19 @@
     <ol>
       <li id="ref1"><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" target="_blank">Shannon, C.E. "A Mathematical Theory of Communication." <em>The Bell System Technical Journal</em>, 27(3), 379&ndash;423, 1948.</a></li>
       <li id="ref2"><a href="https://proceedings.mlr.press/v139/neiswanger21a.html" target="_blank">Neiswanger, W., Wang, K.A. and Ermon, S. "Bayesian Algorithm Execution: Estimating Computable Properties of Black-box Functions Using Mutual Information." <em>Proceedings of the 38th International Conference on Machine Learning</em>, 8005&ndash;8015, 2021.</a></li>
+      <li id="ref3"><a href="https://arxiv.org/abs/2410.20596" target="_blank">Cheng, C.X., Astudillo, R., Desautels, T. and Yue, Y. "Practical Bayesian Algorithm Execution via Posterior Sampling." <em>Advances in Neural Information Processing Systems</em>, 2024.</a></li>
+      <li id="ref4"><a href="https://proceedings.neurips.cc/paper/2017/hash/2650d6089a6d640c5e85b2b88265dc2b-Abstract.html" target="_blank">Kendall, A. and Gal, Y. "What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?" <em>Advances in Neural Information Processing Systems</em>, 30, 2017.</a></li>
+      <li id="ref5"><a href="https://doi.org/10.1021/jm300131x" target="_blank">Kramer, C., Kalliokoski, T., Gedeck, P. and Vulpetti, A. "The Experimental Uncertainty of Heterogeneous Public Ki Data." <em>Journal of Medicinal Chemistry</em>, 55(11), 5165&ndash;5173, 2012.</a></li>
+      <li id="ref6"><a href="https://burrsettles.com/pub/settles.activelearning_20090109.pdf" target="_blank">Settles, B. <em>Active Learning Literature Survey</em>. Computer Sciences Technical Report 1648, University of Wisconsin&ndash;Madison, 2009.</a></li>
+      <li id="ref7"><a href="https://jmlr.org/papers/v13/hennig12a.html" target="_blank">Hennig, P. and Schuler, C.J. "Entropy Search for Information-Efficient Global Optimization." <em>Journal of Machine Learning Research</em>, 13, 1809&ndash;1837, 2012.</a></li>
+      <li id="ref8"><a href="https://gaussianprocess.org/gpml/" target="_blank">Rasmussen, C.E. and Williams, C.K.I. <em>Gaussian Processes for Machine Learning</em>. MIT Press, 2006.</a></li>
+      <li id="ref9"><a href="https://doi.org/10.1021/acs.jcim.0c00502" target="_blank">Hirschfeld, L., Swanson, K., Yang, K., Barzilay, R. and Coley, C.W. "Uncertainty Quantification Using Neural Networks for Molecular Property Prediction." <em>Journal of Chemical Information and Modeling</em>, 60(8), 3770&ndash;3780, 2020.</a></li>
+      <li id="ref10"><a href="https://doi.org/10.1021/ci400084k" target="_blank">Sheridan, R.P. "Time-Split Cross-Validation as a Method for Estimating the Goodness of Prospective Prediction." <em>Journal of Chemical Information and Modeling</em>, 53(4), 783&ndash;790, 2013.</a></li>
+      <li id="ref11"><a href="https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html" target="_blank">Lakshminarayanan, B., Pritzel, A. and Blundell, C. "Simple and Scalable Predictive Uncertainty Estimation Using Deep Ensembles." <em>Advances in Neural Information Processing Systems</em>, 30, 2017.</a></li>
+      <li id="ref12"><a href="https://proceedings.mlr.press/v51/wilson16.html" target="_blank">Wilson, A.G., Hu, Z., Salakhutdinov, R. and Xing, E.P. "Deep Kernel Learning." <em>Proceedings of the 19th International Conference on Artificial Intelligence and Statistics</em>, 370&ndash;378, 2016.</a></li>
+      <li id="ref13"><a href="https://proceedings.neurips.cc/paper/2021/hash/a7c9585703d275249f30a088cebba0ad-Abstract.html" target="_blank">Daxberger, E., Kristiadi, A., Immer, A., Eschenhagen, R., Bauer, M. and Hennig, P. "Laplace Redux: Effortless Bayesian Deep Learning." <em>Advances in Neural Information Processing Systems</em>, 34, 20089&ndash;20103, 2021.</a></li>
+      <li id="ref14"><a href="https://doi.org/10.1039/D0SC06805E" target="_blank">Graff, D.E., Shakhnovich, E.I. and Coley, C.W. "Accelerating High-Throughput Virtual Screening Through Molecular Pool-Based Active Learning." <em>Chemical Science</em>, 12(22), 7866&ndash;7881, 2021.</a></li>
+      <li id="ref15"><a href="https://proceedings.mlr.press/v202/lyle23a.html" target="_blank">Lyle, C., Mehrjou, A., Notin, P., Jesson, A., Bauer, S., Gal, Y. and Schwab, P. "DiscoBAX: Discovery of Optimal Intervention Sets in Genomic Experiment Design." <em>Proceedings of the 40th International Conference on Machine Learning</em>, 23170&ndash;23189, 2023.</a></li>
     </ol>
 
     <a class="back-link" href="../blog.html">Back to Latent Space</a>
